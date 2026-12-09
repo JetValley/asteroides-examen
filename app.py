@@ -189,19 +189,29 @@ def titulo_evolucion(semanal):
 # ---------------------------------------------------------------------------
 # Gráficas
 # ---------------------------------------------------------------------------
+def partir_titulo(titulo):
+    """Parte el título en dos renglones para que no se corte en columnas angostas."""
+    if "; " in titulo:
+        return titulo.replace("; ", ";<br>", 1)
+    if " (" in titulo:
+        return titulo.replace(" (", "<br>(", 1)
+    return titulo
+
+
 def estilo(fig, titulo, eje_x, eje_y, leyenda=False):
     fig.update_layout(
-        title=dict(text=titulo, font=dict(size=15)),
+        title=dict(text=partir_titulo(titulo), font=dict(size=14), x=0, xanchor="left"),
         xaxis_title=eje_x,
         yaxis_title=eje_y,
         showlegend=leyenda,
         plot_bgcolor="white",
         paper_bgcolor="white",
-        margin=dict(t=70, l=10, r=10, b=10),
+        height=430,
+        margin=dict(t=90, l=70, r=30, b=60),
         legend=dict(orientation="h", yanchor="bottom", y=1.0, xanchor="right", x=1),
     )
-    fig.update_xaxes(showgrid=False, linecolor=GRIS)
-    fig.update_yaxes(gridcolor="#EEF1F5", linecolor=GRIS)
+    fig.update_xaxes(showgrid=False, linecolor=GRIS, automargin=True)
+    fig.update_yaxes(gridcolor="#EEF1F5", linecolor=GRIS, automargin=True)
     return fig
 
 
